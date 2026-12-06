@@ -1,3 +1,3 @@
-module github.com/JUDORAVI/sre-incident-copilot
+module github.com/JUDORAVI/incident-copilot
 
 go 1.22

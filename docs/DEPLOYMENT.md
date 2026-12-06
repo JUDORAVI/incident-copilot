@@ -6,7 +6,7 @@ The image is built once, pushed to **GHCR**, then rolled out to **ECS Fargate** 
 
 ## Required GitHub configuration
 
-Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/sre-incident-copilot`.
+Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/incident-copilot`.
 
 ### Secrets
 
@@ -36,17 +36,17 @@ registry secret.
 ## Configure with the GitHub CLI
 
 ```bash
-gh secret set AWS_ROLE_ARN --repo JUDORAVI/sre-incident-copilot \
+gh secret set AWS_ROLE_ARN --repo JUDORAVI/incident-copilot \
   --body "arn:aws:iam::<ACCOUNT_ID>:role/github-actions-incident-copilot"
 
-gh variable set AWS_REGION --repo JUDORAVI/sre-incident-copilot --body "us-east-1"
-gh variable set ECS_CLUSTER --repo JUDORAVI/sre-incident-copilot --body "incident-copilot-dev"
-gh variable set ECS_SERVICE --repo JUDORAVI/sre-incident-copilot --body "incident-copilot-dev"
-gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/sre-incident-copilot --body "incident-copilot-dev"
-gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/sre-incident-copilot --body "incident-copilot"
-gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/sre-incident-copilot --body "incident-copilot-dev"
-gh variable set K8S_NAMESPACE --repo JUDORAVI/sre-incident-copilot --body "incident-copilot"
-gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-incident-copilot --body "incident-copilot"
+gh variable set AWS_REGION --repo JUDORAVI/incident-copilot --body "us-east-1"
+gh variable set ECS_CLUSTER --repo JUDORAVI/incident-copilot --body "incident-copilot-dev"
+gh variable set ECS_SERVICE --repo JUDORAVI/incident-copilot --body "incident-copilot-dev"
+gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/incident-copilot --body "incident-copilot-dev"
+gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/incident-copilot --body "incident-copilot"
+gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/incident-copilot --body "incident-copilot-dev"
+gh variable set K8S_NAMESPACE --repo JUDORAVI/incident-copilot --body "incident-copilot"
+gh variable set K8S_DEPLOYMENT --repo JUDORAVI/incident-copilot --body "incident-copilot"
 ```
 
 ## AWS OIDC role
@@ -67,14 +67,14 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-incident-copilot --body "inci
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment
 
 ```bash
-gh workflow run deploy.yml --repo JUDORAVI/sre-incident-copilot -f target=ecs
-gh workflow run deploy.yml --repo JUDORAVI/sre-incident-copilot -f target=eks
+gh workflow run deploy.yml --repo JUDORAVI/incident-copilot -f target=ecs
+gh workflow run deploy.yml --repo JUDORAVI/incident-copilot -f target=eks
 ```
 
 Or locally:
@@ -86,7 +86,7 @@ ECS_CLUSTER=incident-copilot-dev \
 ECS_SERVICE=incident-copilot-dev \
 ECS_TASK_DEFINITION=incident-copilot-dev \
 ECS_CONTAINER_NAME=incident-copilot \
-IMAGE=ghcr.io/JUDORAVI/sre-incident-copilot:latest \
+IMAGE=ghcr.io/JUDORAVI/incident-copilot:latest \
 ./scripts/deploy-ecs.sh
 
 # EKS
@@ -94,7 +94,7 @@ AWS_REGION=us-east-1 \
 EKS_CLUSTER_NAME=incident-copilot-dev \
 K8S_NAMESPACE=incident-copilot \
 K8S_DEPLOYMENT=incident-copilot \
-IMAGE=ghcr.io/JUDORAVI/sre-incident-copilot:latest \
+IMAGE=ghcr.io/JUDORAVI/incident-copilot:latest \
 ./scripts/deploy-eks.sh
 ```
 

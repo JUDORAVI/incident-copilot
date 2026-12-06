@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/JUDORAVI/sre-incident-copilot/internal/app"
+	"github.com/JUDORAVI/incident-copilot/internal/app"
 )
 
 func main() {

@@ -12,7 +12,7 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:JUDORAVI/sre-incident-copilot:*"
+          "token.actions.githubusercontent.com:sub": "repo:JUDORAVI/incident-copilot:*"
         }
       }
     }
