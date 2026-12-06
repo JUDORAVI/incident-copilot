@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: incident-copilot
+  namespace: incident-copilot
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: incident-copilot
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
